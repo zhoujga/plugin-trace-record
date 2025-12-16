@@ -1,0 +1,57 @@
+version: '2'
+services:
+  CN.PIESAT.CROSS.PLUGIN-TRACERECORD-android_compiler:
+    image: 'android_ndk_cl:v1.3'
+    container_name: CN.PIESAT.CROSS.PLUGIN-TRACERECORD-android-compiler
+    user: "${UID}:${GID}"
+    environment:
+      HOME: "${HOME}"
+    volumes:
+      - "..:${HOME}"
+      - /opt/cross-library:/opt/cross-library:ro
+    tty: true
+    network_mode: host
+  CN.PIESAT.CROSS.PLUGIN-TRACERECORD-linux_compiler:
+    image: 'linux_gcc_cl:v1.3'
+    container_name: CN.PIESAT.CROSS.PLUGIN-TRACERECORD-linux-compiler
+    user: "${UID}:${GID}"
+    environment:
+      HOME: "${HOME}"
+    volumes:
+      - "..:${HOME}"
+      - /opt/cross-library:/opt/cross-library:ro
+    tty: true
+    network_mode: host
+  CN.PIESAT.CROSS.PLUGIN-TRACERECORD-oh_compiler:
+    image: 'linux_oh_cl:v1.3'
+    container_name: CN.PIESAT.CROSS.PLUGIN-TRACERECORD-oh-compiler
+    user: "${UID}:${GID}"
+    environment:
+      HOME: "${HOME}"
+    volumes:
+      - "..:${HOME}"
+      - /opt/cross-library:/opt/cross-library:ro
+    tty: true
+    network_mode: host
+  CN.PIESAT.CROSS.PLUGIN-TRACERECORD-linux_checker:
+    image: 'linux_clang_cl:v1.3'
+    container_name: CN.PIESAT.CROSS.PLUGIN-TRACERECORD-linux-checker
+    user: "${UID}:${GID}"
+    environment:
+      HOME: "${HOME}"
+    volumes:
+      - "..:${HOME}"
+      - /opt/cross-library:/opt/cross-library:ro
+    tty: true
+    network_mode: host
+  CN.PIESAT.CROSS.PLUGIN-TRACERECORD-windows_compiler:
+    image: 'windows_mingw_cl:v1.3'
+    container_name: CN.PIESAT.CROSS.PLUGIN-TRACERECORD-windows-compiler
+    user: "${UID}:${GID}"
+    environment:
+      HOME: "${HOME}"
+    volumes:
+      - "..:${HOME}"
+      - /opt/cross-library:/opt/cross-library:ro
+    tty: true
+    network_mode: host

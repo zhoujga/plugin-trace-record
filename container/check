@@ -1,0 +1,19 @@
+#!/bin/bash
+
+export PATH="/usr/lib/llvm-17/bin":$PATH
+export AR=llvm-ar
+export AS=llvm-as
+export CC=clang
+export CXX=clang++
+
+cd ~ || exit 1
+BUILD_DIR=linux-check
+rm -rf "$BUILD_DIR"
+
+rm warnings.txt
+cmake -B$BUILD_DIR \
+    -DENABLE_CLANG_TIDY=ON \
+    -DCMAKE_BUILD_TYPE=Debug
+cmake --build $BUILD_DIR 2> warnings.txt
+rm -rf $BUILD_DIR
+
